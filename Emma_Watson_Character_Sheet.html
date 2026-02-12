@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emma Watson — Prom Night 2005</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --prom-gold: #d4af37;
+  --prom-blue: #1a237e;
+  --prom-dark: #0d1321;
+  --prom-light: #f0e5cf;
+  --prom-pink: #ff69b4;
+  --prom-accent: #ff4757;
+}
+
+body {
+  font-family: 'Georgia', serif;
+  background: linear-gradient(135deg, var(--prom-dark) 0%, var(--prom-blue) 100%);
+  color: #333;
+  line-height: 1.6;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Sparkle field */
+.sparkle-field {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sparkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--prom-gold);
+  border-radius: 50%;
+  opacity: 0;
+  animation: sparkle 3s ease-in-out infinite;
+}
+
+.sparkle:nth-child(1) { left: 10%; top: 20%; animation-delay: 0s; }
+.sparkle:nth-child(2) { left: 20%; top: 60%; animation-delay: 0.5s; }
+.sparkle:nth-child(3) { left: 30%; top: 10%; animation-delay: 1s; }
+.sparkle:nth-child(4) { left: 40%; top: 80%; animation-delay: 1.5s; }
+.sparkle:nth-child(5) { left: 50%; top: 40%; animation-delay: 2s; }
+.sparkle:nth-child(6) { left: 60%; top: 70%; animation-delay: 2.5s; }
+.sparkle:nth-child(7) { left: 70%; top: 30%; animation-delay: 0.7s; }
+.sparkle:nth-child(8) { left: 80%; top: 50%; animation-delay: 1.2s; }
+.sparkle:nth-child(9) { left: 90%; top: 15%; animation-delay: 1.8s; }
+.sparkle:nth-child(10) { left: 15%; top: 85%; animation-delay: 2.3s; }
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(212, 175, 55, 0.6); }
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.hero {
+  text-align: center;
+  padding: 3rem 1rem;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(255, 105, 180, 0.1));
+  border-radius: 20px;
+  margin-bottom: 2rem;
+  animation: fadeUp 0.8s ease-out, glow-pulse 3s ease-in-out infinite;
+  border: 2px solid var(--prom-gold);
+}
+
+.hero h1 {
+  font-size: 3.5rem;
+  font-weight: bold;
+  background: linear-gradient(45deg, var(--prom-gold), var(--prom-pink), var(--prom-gold));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+  margin-bottom: 0.5rem;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.hero-subtitle {
+  font-size: 1.5rem;
+  color: var(--prom-light);
+  font-style: italic;
+}
+
+.disco-ball {
+  font-size: 4rem;
+  display: inline-block;
+  animation: float 3s ease-in-out infinite;
+  margin: 1rem 0;
+}
+
+.badges {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.badge {
+  background: var(--prom-gold);
+  color: var(--prom-dark);
+  padding: 0.5rem 1.5rem;
+  border-radius: 50px;
+  font-weight: bold;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+  animation: fadeUp 0.8s ease-out;
+}
+
+.section {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  animation: fadeUp 0.8s ease-out;
+  border-left: 5px solid var(--prom-gold);
+}
+
+.section h2 {
+  color: var(--prom-blue);
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 3px solid var(--prom-gold);
+}
+
+.section h3 {
+  color: var(--prom-blue);
+  font-size: 1.3rem;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.section p {
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.section ul {
+  margin-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.section li {
+  margin-bottom: 0.8rem;
+  font-size: 1.05rem;
+}
+
+.identity-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.identity-item {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(255, 105, 180, 0.1));
+  padding: 1rem;
+  border-radius: 10px;
+  border-left: 3px solid var(--prom-pink);
+}
+
+.identity-item strong {
+  color: var(--prom-blue);
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.secret-box {
+  background: linear-gradient(135deg, rgba(255, 71, 87, 0.1), rgba(255, 105, 180, 0.1));
+  border-left: 5px solid var(--prom-accent);
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+}
+
+.secret-box strong {
+  color: var(--prom-accent);
+  font-size: 1.1rem;
+}
+
+.relationship {
+  background: rgba(212, 175, 55, 0.05);
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  border-left: 4px solid var(--prom-gold);
+}
+
+.relationship strong {
+  color: var(--prom-blue);
+  font-size: 1.1rem;
+}
+
+.goal-list {
+  list-style: none;
+  margin-left: 0;
+}
+
+.goal-list li {
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.1), transparent);
+  padding: 0.8rem;
+  margin-bottom: 0.5rem;
+  border-radius: 8px;
+  border-left: 4px solid var(--prom-gold);
+}
+
+.goal-list li::before {
+  content: "🎯 ";
+  margin-right: 0.5rem;
+}
+
+.scene-prompt {
+  background: linear-gradient(135deg, rgba(26, 35, 126, 0.05), rgba(212, 175, 55, 0.05));
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  border-left: 4px solid var(--prom-blue);
+}
+
+.scene-prompt strong {
+  color: var(--prom-blue);
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.note-box {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(255, 105, 180, 0.15));
+  padding: 1.5rem;
+  border-radius: 10px;
+  border: 2px dashed var(--prom-gold);
+}
+
+.note-box p {
+  margin-bottom: 0.5rem;
+}
+
+.note-box strong {
+  color: var(--prom-blue);
+}
+
+.site-footer {
+  text-align: center;
+  padding: 2rem;
+  color: var(--prom-light);
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.2rem;
+  }
+
+  .container {
+    padding: 1rem;
+  }
+
+  .section {
+    padding: 1.5rem;
+  }
+
+  .identity-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  body {
+    background: white;
+  }
+
+  .sparkle-field {
+    display: none;
+  }
+
+  .section {
+    break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #ccc;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="sparkle-field">
+  <div class="sparkle"></div>
+  <div class="sparkle"></div>
+  <div class="sparkle"></div>
+  <div class="sparkle"></div>
+  <div class="sparkle"></div>
+  <div class="sparkle"></div>
+  <div class="sparkle"></div>
+  <div class="sparkle"></div>
+  <div class="sparkle"></div>
+  <div class="sparkle"></div>
+</div>
+
+<div class="container">
+
+  <div class="hero">
+    <div class="disco-ball">🪩</div>
+    <h1>Emma Watson</h1>
+    <div class="hero-subtitle">The Preppy Girl (Not Inner Circle)</div>
+  </div>
+
+  <div class="badges">
+    <span class="badge">The Wannabe</span>
+    <span class="badge">Senior</span>
+    <span class="badge">Peripheral Popular Kid</span>
+  </div>
+
+  <div class="section">
+    <h2>📖 Bio</h2>
+    <p>Emma Watson (yes, same name as the actress—she's gotten that joke a million times) is preppy, peppy, and desperately wants to be part of Madison's inner circle. She dresses like them, talks like them, goes to the same parties—but she's always just outside the group. Madison, Brittany, and Ashley are nice to her face but mock her behind her back. Emma knows this (she's overheard them) but keeps trying anyway because being adjacent to popular is better than being nobody.</p>
+    <p>Emma's been doing favors for Madison all year—running errands, covering for her, spreading rumors—hoping to earn a spot in the inner circle. Principal Harrington caught Emma stealing answer keys from the teacher's lounge for Madison and threatened expulsion. Emma begged for another chance and agreed to testify against Madison about the charity scam. The principal was protecting Emma in exchange for her cooperation against Madison. Emma was terrified—betraying Madison would mean social suicide, but getting expelled would ruin her future.</p>
+  </div>
+
+  <div class="section">
+    <h2>💿 Early 2000s Identity</h2>
+    <div class="identity-grid">
+      <div class="identity-item">
+        <strong>MySpace:</strong>
+        8,000 friends, tries to copy Madison's aesthetic
+      </div>
+      <div class="identity-item">
+        <strong>MySpace Profile Song:</strong>
+        "Rich Girl" by Gwen Stefani
+      </div>
+      <div class="identity-item">
+        <strong>AIM Screen Name:</strong>
+        PrepgyEmma
+      </div>
+      <div class="identity-item">
+        <strong>Ringtone:</strong>
+        Same as Madison's (copying her)
+      </div>
+      <div class="identity-item">
+        <strong>Phone:</strong>
+        Pink Razr (like Madison's, but Emma's is a knockoff)
+      </div>
+      <div class="identity-item">
+        <strong>Favorite Artist:</strong>
+        Whatever Madison likes—Britney, Gwen Stefani, Maroon 5
+      </div>
+      <div class="identity-item">
+        <strong>Fashion:</strong>
+        Juicy Couture wannabe, designer knockoffs, trying too hard to look expensive
+      </div>
+      <div class="identity-item">
+        <strong>Signature Accessory:</strong>
+        Fake designer purse, trying to keep up with the popular kids
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>💬 Things to Share</h2>
+    <ul>
+      <li><strong>"Madison and I are basically best friends. She totally relies on me for stuff."</strong> Emma's delusional about her social standing.</li>
+      <li><strong>"I would do anything for my friends. Loyalty is so important."</strong> Emma's desperate to prove her worth.</li>
+      <li><strong>"Principal Harrington was always so hard on me. They never gave me a chance."</strong> Emma's bitter about being caught and forced to cooperate.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>🤫 Secrets to Hide</h2>
+
+    <div class="secret-box">
+      <strong>Stealing for Madison:</strong>
+      <p>Emma stole answer keys from teachers' desks for Madison and other popular kids. Principal Harrington caught her red-handed and threatened expulsion.</p>
+    </div>
+
+    <div class="secret-box">
+      <strong>Forced to Testify Against Madison:</strong>
+      <p>To avoid expulsion, Emma agreed to testify about Madison's charity scam and other schemes. She was supposed to meet with the principal after prom to finalize her statement. She's terrified of what Madison will do if she finds out.</p>
+    </div>
+
+    <div class="secret-box">
+      <strong>Knows She's Not Really Friends With Them:</strong>
+      <p>Emma's overheard Madison, Brittany, and Ashley mocking her. She knows they use her and don't actually like her, but she's too desperate for social status to walk away.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>👥 Important Relationships</h2>
+
+    <div class="relationship">
+      <strong>Madison Pierce (Queen Bee)</strong>
+      <p>Emma's "friend" who actually uses and mocks her. Emma does anything Madison asks.</p>
+    </div>
+
+    <div class="relationship">
+      <strong>Brittany Kane (Head Cheerleader)</strong>
+      <p>Brittany has been occasionally nicer to Emma, making Emma think maybe Brittany would accept her if Madison were gone.</p>
+    </div>
+
+    <div class="relationship">
+      <strong>Ashley Reynolds (Cheerleader #2)</strong>
+      <p>Ashley pities Emma and sometimes feels bad about how they treat her.</p>
+    </div>
+
+    <div class="relationship">
+      <strong>Principal Harrington (DECEASED)</strong>
+      <p>The victim. Was forcing Emma to testify against Madison. Emma was supposed to meet with them after prom.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>🎯 Prom Night Goals</h2>
+    <ul class="goal-list">
+      <li>Get accepted into the popular group (not happening)</li>
+      <li>Avoid testifying against Madison (problem solved if the principal is dead?)</li>
+      <li>Not get expelled (now that her deal with the principal is void)</li>
+      <li>Figure out what happens now (is she safe or in more trouble?)</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>👗 Costume Suggestions</h2>
+    <p><strong>Outfit:</strong> Trying to look expensive but obviously not—knockoff designer dress, too much jewelry</p>
+    <p><strong>Accessories:</strong> Fake designer purse, knockoff Razr, trying too hard</p>
+    <p><strong>Vibe:</strong> The wannabe from Mean Girls who never quite fits</p>
+  </div>
+
+  <div class="section">
+    <h2>🎭 "Make a Scene" Prompts</h2>
+
+    <div class="scene-prompt">
+      <strong>Desperate for Validation:</strong>
+      Follow Madison, Brittany, or Ashley around seeking their approval.
+    </div>
+
+    <div class="scene-prompt">
+      <strong>Nervous Behavior:</strong>
+      Act suspiciously nervous when people mention the principal or investigations.
+    </div>
+
+    <div class="scene-prompt">
+      <strong>Overheard:</strong>
+      React to overhearing the popular girls making fun of you. Do you confront them or pretend you didn't hear?
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>📝 Character Notes</h2>
+    <div class="note-box">
+      <p><strong>Personality:</strong> Desperate, people-pleasing, aware she's mocked but in denial, caught between loyalty and self-preservation</p>
+      <p><strong>Why They Could Be Suspicious:</strong> Was being forced to testify against Madison, had scheduled meeting with victim after prom, benefits from victim's death ending investigation and testimony requirement</p>
+    </div>
+  </div>
+
+  <div class="site-footer">
+    <span>Prom Night 2005 — Murder Mystery Party</span>
+  </div>
+
+</div>
+
+</body>
+</html>

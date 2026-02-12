@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prom Night 2005 - A Night to Remember</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.1); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #667eea 75%, #764ba2 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: #fff;
+            line-height: 1.6;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                radial-gradient(circle at 20% 50%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 105, 180, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(138, 43, 226, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow:
+                0 30px 80px rgba(0, 0, 0, 0.6),
+                0 0 0 1px rgba(255, 215, 0, 0.3),
+                inset 0 0 100px rgba(138, 43, 226, 0.1);
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #FFD700, #FF69B4, #BA55D3, #FFD700);
+            border-radius: 30px;
+            z-index: -1;
+            opacity: 0.3;
+            filter: blur(10px);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-bottom: 40px;
+            border-bottom: 3px solid;
+            border-image: linear-gradient(90deg, transparent, #FFD700, #FF69B4, #FFD700, transparent) 1;
+            position: relative;
+        }
+
+        .header::after {
+            content: '✨';
+            position: absolute;
+            left: 50%;
+            bottom: -15px;
+            transform: translateX(-50%);
+            font-size: 1.5em;
+            background: rgba(0, 0, 0, 0.85);
+            padding: 0 15px;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        .emoji {
+            font-size: 3em;
+            margin: 10px 0;
+            animation: float 3s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5em;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin: 20px 0;
+            text-shadow:
+                0 0 20px rgba(255, 215, 0, 0.8),
+                0 0 40px rgba(255, 105, 180, 0.6),
+                3px 3px 10px rgba(0, 0, 0, 0.8);
+            background: linear-gradient(135deg, #FFD700 0%, #FF69B4 50%, #BA55D3 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: sparkle 3s ease-in-out infinite;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 40px 0 20px 0;
+            background: linear-gradient(90deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 2px 10px rgba(255, 215, 0, 0.3);
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #FFD700, transparent);
+        }
+
+        h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5em;
+            font-weight: 600;
+            margin: 25px 0 15px 0;
+            color: #FF69B4;
+            text-shadow: 0 2px 8px rgba(255, 105, 180, 0.5);
+        }
+
+        .subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8em;
+            font-style: italic;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(186, 85, 211, 0.8);
+        }
+
+        .event-details {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 105, 180, 0.15));
+            border: 3px solid;
+            border-image: linear-gradient(135deg, #FFD700, #FF69B4) 1;
+            border-radius: 20px;
+            padding: 35px;
+            margin: 40px 0;
+            text-align: center;
+            box-shadow:
+                0 10px 30px rgba(255, 215, 0, 0.2),
+                inset 0 0 50px rgba(255, 215, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .event-details::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent 30%,
+                rgba(255, 215, 0, 0.1) 50%,
+                transparent 70%
+            );
+            animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .event-details p {
+            margin: 15px 0;
+            font-size: 1.15em;
+            position: relative;
+            z-index: 1;
+        }
+
+        .event-details strong {
+            color: #FFD700;
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .section {
+            margin: 30px 0;
+            padding: 20px 0;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 50%, #c471ed 100%);
+            border-radius: 25px;
+            padding: 45px;
+            margin: 50px 0;
+            text-align: center;
+            box-shadow:
+                0 15px 40px rgba(245, 87, 108, 0.5),
+                0 0 0 3px rgba(255, 255, 255, 0.1),
+                inset 0 0 50px rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-box::before {
+            content: '✨';
+            position: absolute;
+            font-size: 4em;
+            opacity: 0.15;
+            top: -10px;
+            left: 20px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .cta-box::after {
+            content: '🎉';
+            position: absolute;
+            font-size: 4em;
+            opacity: 0.15;
+            bottom: -10px;
+            right: 20px;
+            animation: float 4s ease-in-out infinite 2s;
+        }
+
+        .cta-box h2 {
+            color: #fff;
+            margin-bottom: 25px;
+            text-shadow: 0 3px 15px rgba(0, 0, 0, 0.5);
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-box h2::after {
+            display: none;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #000;
+            padding: 18px 50px;
+            font-size: 1.4em;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            margin: 20px 0;
+            transition: all 0.4s ease;
+            box-shadow:
+                0 8px 20px rgba(0, 0, 0, 0.4),
+                0 0 20px rgba(255, 215, 0, 0.6),
+                inset 0 -5px 10px rgba(0, 0, 0, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .cta-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .cta-button:hover {
+            background: linear-gradient(135deg, #FFA500 0%, #FF6347 100%);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow:
+                0 12px 30px rgba(0, 0, 0, 0.5),
+                0 0 30px rgba(255, 215, 0, 0.8),
+                inset 0 -5px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .cta-button:active {
+            transform: translateY(-1px) scale(1.02);
+        }
+
+        ul {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        ul li {
+            margin: 15px 0;
+            padding: 15px 20px 15px 50px;
+            position: relative;
+            background: linear-gradient(90deg, rgba(255, 215, 0, 0.1), transparent);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        ul li:hover {
+            background: linear-gradient(90deg, rgba(255, 215, 0, 0.2), rgba(255, 105, 180, 0.1));
+            transform: translateX(5px);
+        }
+
+        ul li:before {
+            content: "✨";
+            position: absolute;
+            left: 15px;
+            font-size: 1.3em;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        ul li:nth-child(2n):before {
+            content: "💫";
+        }
+
+        ul li:nth-child(3n):before {
+            content: "🌟";
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(186, 85, 211, 0.15));
+            border-left: 5px solid #FFD700;
+            border-right: 5px solid #BA55D3;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.2);
+            position: relative;
+        }
+
+        .highlight-box::before {
+            content: '💡';
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            font-size: 2em;
+            background: rgba(0, 0, 0, 0.85);
+            padding: 5px 10px;
+            border-radius: 10px;
+        }
+
+        .faq {
+            margin: 20px 0;
+            padding: 20px;
+            background: linear-gradient(90deg, rgba(255, 215, 0, 0.05), transparent);
+            border-radius: 10px;
+            border-left: 3px solid #BA55D3;
+            transition: all 0.3s ease;
+        }
+
+        .faq:hover {
+            background: linear-gradient(90deg, rgba(255, 215, 0, 0.1), rgba(186, 85, 211, 0.05));
+            transform: translateX(5px);
+        }
+
+        .faq strong {
+            color: #FFD700;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+        .warning {
+            background: linear-gradient(135deg, rgba(255, 0, 0, 0.25), rgba(255, 69, 0, 0.25));
+            border: 3px solid #ff4444;
+            border-radius: 20px;
+            padding: 35px;
+            margin: 40px 0;
+            box-shadow:
+                0 10px 30px rgba(255, 0, 0, 0.3),
+                inset 0 0 50px rgba(255, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .warning::before {
+            content: '⚠️';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2.5em;
+            background: rgba(0, 0, 0, 0.85);
+            padding: 10px 20px;
+            border-radius: 15px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .warning h2 {
+            color: #ff6666;
+            text-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
+            margin-top: 20px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 3px solid;
+            border-image: linear-gradient(90deg, transparent, #FFD700, #FF69B4, #FFD700, transparent) 1;
+            font-style: italic;
+        }
+
+        .divider {
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #FFD700 20%, #FF69B4 50%, #BA55D3 80%, transparent);
+            margin: 50px 0;
+            border-radius: 3px;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .section {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        p {
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        strong {
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 25px;
+                border-radius: 20px;
+            }
+
+            h1 {
+                font-size: 2.2em;
+                letter-spacing: 3px;
+            }
+
+            h2 {
+                font-size: 1.8em;
+            }
+
+            h3 {
+                font-size: 1.3em;
+            }
+
+            .emoji {
+                font-size: 2.5em;
+            }
+
+            .cta-button {
+                padding: 15px 35px;
+                font-size: 1.2em;
+            }
+
+            .event-details {
+                padding: 25px 20px;
+            }
+
+            ul li {
+                padding: 12px 15px 12px 45px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 25px 20px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+                letter-spacing: 2px;
+            }
+
+            h2 {
+                font-size: 1.5em;
+            }
+
+            .cta-button {
+                padding: 12px 30px;
+                font-size: 1.1em;
+                letter-spacing: 2px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="emoji">🎉</div>
+            <p style="font-size: 1.2em; letter-spacing: 2px;">WESTVIEW HIGH SCHOOL PRESENTS:</p>
+            <h1>✨ A Night to Remember ✨</h1>
+            <p class="subtitle">PROM 2005</p>
+            <p style="margin-top: 15px; font-size: 1.1em;">A Murder Mystery Party Event</p>
+        </div>
+
+        <div class="event-details">
+            <h2 style="margin-top: 0;">📅 EVENT DETAILS</h2>
+            <p><strong>Date:</strong> Friday, February 13th</p>
+            <p><strong>Time:</strong> 7:00 PM</p>
+            <p><strong>Location:</strong> 3651 Hickwswood Forest Dr, High Point, NC 27265</p>
+            <p><strong>Dress Code:</strong> Early 2000s Prom Attire<br>
+            <em>(Think: Sparkles, Low-Rise Everything, Frosted Tips)</em></p>
+        </div>
+
+        <div class="section">
+            <h2>WHAT'S HAPPENING?</h2>
+            <p>Welcome to Westview High's prom—the most anticipated night of the year! But this isn't just any prom...</p>
+
+            <p style="font-size: 1.2em; color: #FFD700; margin: 20px 0; font-weight: bold;">The night takes a deadly turn when the school principal is found murdered.</p>
+
+            <p>Trapped in the building while awaiting police, you and your classmates must uncover who among you is responsible—before they strike again.</p>
+
+            <h3>This Event Combines:</h3>
+            <ul>
+                <li><strong>Character Roleplay</strong> - You'll be assigned a unique high school persona with secrets, relationships, and drama</li>
+                <li><strong>Social Deduction</strong> - Figure out who's lying, who's telling the truth, and who has darker motives</li>
+                <li><strong>Strategic Gameplay</strong> - Vote to eliminate suspects, form alliances, and try to survive</li>
+                <li><strong>Hidden Roles</strong> - Everyone has secret information and abilities that drive the gameplay</li>
+            </ul>
+
+            <div class="highlight-box">
+                <strong>Think:</strong> Werewolf/Mafia meets Mean Girls, set at a 2000s high school prom with a murder mystery wrapper.
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="section">
+            <h2>WHAT YOU'LL DO:</h2>
+
+            <h3>Before the Event:</h3>
+            <ul>
+                <li><strong>RSVP</strong> using the registration form (link below)</li>
+                <li><strong>Receive your character assignment</strong> via email</li>
+                <li><strong>Read your character sheet</strong> and prepare your costume</li>
+                <li><strong>Get hyped</strong> for the most dramatic night of 2005</li>
+            </ul>
+
+            <h3>At the Event:</h3>
+            <ul>
+                <li><strong>Arrive in character</strong> ready to mingle at prom</li>
+                <li><strong>Experience the murder</strong> (don't worry, it's fake!)</li>
+                <li><strong>Use social deduction</strong> to figure out who to trust</li>
+                <li><strong>Share information, make alliances, deceive others</strong> as needed</li>
+                <li><strong>Vote on suspects</strong> and try to survive the night</li>
+                <li><strong>Win or lose together</strong> when the truth is revealed</li>
+            </ul>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="section">
+            <h2>WHAT TO EXPECT:</h2>
+            <p>This game works well for:</p>
+            <ul>
+                <li><strong>All ages</strong> - We'll have characters and roles suitable for kids (ages 8+) and adults</li>
+                <li><strong>Social deduction fans</strong> - If you've played Werewolf, Mafia, or Among Us, you'll catch on quickly</li>
+                <li><strong>Murder mystery veterans</strong> - This has a different flavor than our previous games, with more strategic gameplay</li>
+                <li><strong>First-timers</strong> - No prior experience necessary! We'll teach you everything you need to know</li>
+            </ul>
+            <p style="margin-top: 20px;">The key is being willing to roleplay a character, engage in conversation, and have fun with the drama!</p>
+        </div>
+
+        <div class="cta-box">
+            <h2>🎟️ RSVP NOW! 🎟️</h2>
+            <a href="#" class="cta-button">[Registration Form Link]</a>
+            <p style="margin-top: 20px;"><strong>IMPORTANT:</strong> Please register everyone from your household who wants to play. Character assignments will be sent out after registration closes.</p>
+            <p style="margin-top: 10px;"><strong>Registration Deadline:</strong> [Your Deadline]</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="section">
+            <h2>FREQUENTLY ASKED QUESTIONS</h2>
+
+            <div class="faq">
+                <strong>Q: Do I need to know how to play murder mystery games?</strong>
+                <p>A: Nope! We'll teach you everything at the event.</p>
+            </div>
+
+            <div class="faq">
+                <strong>Q: What should I wear?</strong>
+                <p>A: Early 2000s prom attire! Think sparkly dresses, colorful tuxes, frosted tips, butterfly clips, and lots of bling. Thrift stores are your friend. Full costume guide will come with your character assignment.</p>
+            </div>
+
+            <div class="faq">
+                <strong>Q: Will I know who I'm playing ahead of time?</strong>
+                <p>A: Yes! After you RSVP, you'll receive a character sheet with your identity, personality, relationships, and secrets. You'll have time to prepare.</p>
+            </div>
+
+            <div class="faq">
+                <strong>Q: Is this like a traditional murder mystery dinner?</strong>
+                <p>A: Not exactly! Traditional murder mysteries have you investigate clues to solve a puzzle. This is more like Werewolf or Mafia—you're trying to figure out who to trust through conversation, deduction, and strategic voting. The murder mystery theme just makes it more dramatic!</p>
+            </div>
+
+            <div class="faq">
+                <strong>Q: Can I bring a date?</strong>
+                <p>A: Everyone needs to RSVP individually so we can assign characters, but yes—you can coordinate to attend together!</p>
+            </div>
+
+            <div class="faq">
+                <strong>Q: What if I'm not a good actor?</strong>
+                <p>A: No acting skills required! Just have fun with it. The game mechanics do most of the work.</p>
+            </div>
+
+            <div class="faq">
+                <strong>Q: Will there be food/drinks?</strong>
+                <p>A: [Fill in your plans here]</p>
+            </div>
+
+            <div class="faq">
+                <strong>Q: Can I take photos?</strong>
+                <p>A: Absolutely! We encourage documenting your 2000s prom looks. #PromNight2005</p>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="section">
+            <h2>NEED MORE INFO?</h2>
+            <p>Contact the event organizer:</p>
+            <p style="margin-top: 15px;">
+                <strong>[Your Name]</strong><br>
+                <strong>[Your Email]</strong><br>
+                <strong>[Your Phone Number]</strong>
+            </p>
+        </div>
+
+        <div class="warning">
+            <h2>⚠️ WARNING ⚠️</h2>
+            <p>This event contains:</p>
+            <ul>
+                <li>Theatrical murder (fake blood, dramatic reveals)</li>
+                <li>Betrayal, lies, and social chaos</li>
+                <li>Potential emotional devastation when you realize your BFF might be the killer</li>
+                <li>Mandatory participation in early 2000s fashion crimes</li>
+                <li>Extreme nostalgia for flip phones and MySpace</li>
+            </ul>
+            <p style="margin-top: 15px;"><strong>Prepare accordingly.</strong></p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="section" style="text-align: center;">
+            <h2>THE GUEST LIST IS FILLING UP!</h2>
+            <p style="font-size: 1.1em; margin: 20px 0;">Don't miss the most dramatic night of the year.</p>
+            <p>Dust off your prom dress, gel those frosted tips, and get ready to solve a murder.</p>
+            <p style="font-size: 1.2em; color: #FFD700; margin: 30px 0;"><strong>RSVP today before spots fill up!</strong></p>
+            <a href="#" class="cta-button">[Registration Form Link]</a>
+        </div>
+
+        <div class="footer">
+            <p style="font-size: 1.2em; margin-bottom: 10px;">See you at prom...</p>
+            <p><strong>XOXO,</strong></p>
+            <p><strong>The HPEEZY Murder Mystery Planning Committee</strong></p>
+            <p style="margin-top: 30px; font-size: 0.9em;">P.S. - Start practicing your shocked gasp now. You're gonna need it.</p>
+        </div>
+    </div>
+</body>
+</html>
